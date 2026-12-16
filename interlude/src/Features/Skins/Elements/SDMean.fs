@@ -19,8 +19,14 @@ type SDMean(ctx: HudContext) =
     let mutable sd = 0.0f
     let mutable note_count = 0
 
-    let show_mean = ctx.Config.SDMeanShowMean
-    let show_sd = ctx.Config.SDMeanShowSD
+    let text_type = ctx.Config.SDMeanTextType
+
+    let reset () =
+        mean <- 0.0f
+        sd <- 0.0f
+        cumul_square_sum <- 0.0f
+        cumul_sum <- 0.0f
+        note_count <- 0
 
     let calc_mean_sd () =
         // formula: sqrt((cumul_square_sum / n) - mean^2)
@@ -63,28 +69,28 @@ type SDMean(ctx: HudContext) =
         )
         |> ignore
 
+        ctx.State.OnScoringChanged(fun () -> reset ()) |> ignore
+
         base.Init(parent)
 
     override this.Draw() =
-        let sd_bounds = this.Bounds.SlicePercentT 0.5f
-        let mean_bounds = this.Bounds.SlicePercentB 0.5f
 
-        let sd_left = sd_bounds.SlicePercentL 0.25f
-        let sd_right = sd_bounds.SlicePercentR 0.73f
-        let sd_r_num = sd_right.SlicePercentL 0.8f
-        let sd_r_ms = (sd_right.SlicePercentR 0.2f).SlicePercentB 0.7f
+        // sd = 0, mean = 1, sd+mean = 2
 
-        let mean_left = mean_bounds.SlicePercentL 0.25f
-        let mean_right = mean_bounds.SlicePercentR 0.73f
-        let mean_r_num = mean_right.SlicePercentL 0.8f
-        let mean_r_ms = (mean_right.SlicePercentR 0.2f).SlicePercentB 0.7f
+        let draw_one (left_str: string, value: float32, col: Color * Color, bound: Rect) =
 
-        if show_sd then
-            Text.fill_b(Style.font, "SD:", sd_left, Colors.text, Alignment.LEFT)
-            Text.fill_b(Style.font, sprintf "%.2f" sd, sd_r_num, sd_col(sd), Alignment.RIGHT)
-            Text.fill_b(Style.font, "ms", sd_r_ms, sd_col(sd), Alignment.LEFT)
+            let right_bound = bound.SlicePercentR 0.73f
 
-        if show_mean then
-            Text.fill_b(Style.font, "M:", mean_left, Colors.text, Alignment.LEFT)
-            Text.fill_b(Style.font, sprintf "%.2f" mean, mean_r_num, mean_col(mean), Alignment.RIGHT)
-            Text.fill_b(Style.font, "ms", mean_r_ms, mean_col(mean), Alignment.LEFT)
+            Text.fill_b(Style.font, left_str, bound.SlicePercentL 0.25f, Colors.text, Alignment.LEFT)
+            Text.fill_b(Style.font, sprintf "%.2f" value, right_bound.SlicePercentL 0.8f, col, Alignment.RIGHT)
+            Text.fill_b(Style.font, "ms", (right_bound.SlicePercentR 0.2f).SlicePercentB 0.8f, col, Alignment.LEFT)
+
+        match text_type with
+        | SDMeanText.SD ->
+            draw_one ("SD:", sd, sd_col(sd), this.Bounds)
+        | SDMeanText.Mean ->
+            draw_one ("M:", sd, mean_col(mean), this.Bounds)
+        | SDMeanText.SD_Mean ->
+            draw_one ("SD:", sd, sd_col(sd), this.Bounds.SlicePercentT 0.5f)
+            draw_one ("M:", mean, mean_col(mean), this.Bounds.SlicePercentB 0.5f)
+        | _ -> ()

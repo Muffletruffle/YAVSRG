@@ -95,6 +95,11 @@ type ProgressPieLabel =
     | Countdown = 1
     | Percentage = 2
 
+type SDMeanText =
+    | SD = 0
+    | Mean = 1
+    | SD_Mean = 2
+
 type ErrorBarMovingAverageType =
     | None = 0
     | Arrow = 1
@@ -228,8 +233,7 @@ type HudConfig =
 
         SDMeanEnabled: bool
         SDMeanPosition: HudPosition
-        SDMeanShowMean: bool
-        SDMeanShowSD: bool
+        SDMeanTextType: SDMeanText
 
         JudgementMeterEnabled: bool
         JudgementMeterPosition: HudPosition
@@ -427,8 +431,7 @@ type HudConfig =
                     Bottom = 230.0f, 0.5f
                 }
             SDMeanEnabled = false
-            SDMeanShowMean = true
-            SDMeanShowSD = true
+            SDMeanTextType = SDMeanText.SD_Mean
 
             JudgementMeterEnabled = true
             JudgementMeterPosition =
