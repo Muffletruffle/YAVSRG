@@ -32,13 +32,11 @@ type SDMean(ctx: HudContext) =
         mean <- cumul_sum / (float32) note_count
         sd <- sqrt((cumul_square_sum / (max 1.0f (float32 note_count))) - (mean * mean))
 
-    let sd_col (sd: float32) : Color * Color =
-        Color.FromHsv(Math.Clamp((100.0f - 1.7f * MathF.Pow(MathF.Abs(sd), 1.16f)) / 255.0f, 0.0f, 1.0f), 1.0f, 1.0f),
-        Colors.shadow_1
+    let sd_col (sd: float32) : Color =
+        Color.FromHsv(Math.Clamp((180.0f - 0.96f * MathF.Pow(MathF.Abs(sd), 1.54f))/ 360.0f, 0.0f, 1.0f), 1.0f, 1.0f)
 
-    let mean_col (mean: float32) : Color * Color =
-        Color.FromHsv(Math.Clamp((100.0f - 16.5f * MathF.Pow(MathF.Abs(mean), 0.88f)) / 255.0f, 0.0f, 1.0f), 1.0f, 1.0f),
-        Colors.shadow_1
+    let mean_col (mean: float32) : Color =
+        Color.FromHsv(Math.Clamp((180.0f - 35.0f * MathF.Pow(MathF.Abs(mean), 0.8f)) / 360.0f, 0.0f, 1.0f), 1.0f, 1.0f)
 
     override this.Init(parent: Widget) =
         ctx.State.Subscribe(fun ev ->
@@ -69,10 +67,10 @@ type SDMean(ctx: HudContext) =
 
     override this.Draw() =
 
-        let draw_one (left_str: string, value: float32, col: Color * Color, bound: Rect) =
+        let draw_one (left_str: string, value: float32, col: Color, bound: Rect) =
 
             Text.fill_b(Style.font, left_str, bound.SlicePercentL 0.35f, Colors.text, Alignment.LEFT)
-            Text.fill_b(Style.font, sprintf "%.2f" value, bound.SlicePercentR 0.55f, col, Alignment.RIGHT)
+            Text.fill_b(Style.font, sprintf "%.2f" value, bound.SlicePercentR 0.55f, (col, Colors.shadow_1), Alignment.RIGHT)
 
         match text_type with
         | SDMeanText.SD ->
