@@ -13,11 +13,13 @@ type NowPlayingPage() =
 
     let config = Game.HUD
 
+    let only_title = Setting.simple config.NowPlayingOnlyTitle
     let show_diff = Setting.simple config.NowPlayingShowDiff
 
     member this.SaveChanges() : unit =
         Game.Skins.SaveHUDConfig(
             { Game.HUD with
+                NowPlayingOnlyTitle = only_title.Value
                 NowPlayingShowDiff = show_diff.Value
             }
         )
@@ -27,9 +29,12 @@ type NowPlayingPage() =
 
         page_container()
             .With(
+                PageSetting(%"hud.now_playing.only_title", Checkbox only_title)
+                    .Help(Help.Info("hud.now_playing.only_title"))
+                    .Pos(0),
                 PageSetting(%"hud.now_playing.show_diff", Checkbox show_diff)
                     .Help(Help.Info("hud.now_playing.show_diff"))
-                    .Pos(0)
+                    .Pos(2)
             )
 
 

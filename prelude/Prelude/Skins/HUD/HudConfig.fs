@@ -280,6 +280,7 @@ type HudConfig =
 
         NowPlayingEnabled: bool
         NowPlayingPosition: HudPosition
+        NowPlayingOnlyTitle: bool
         NowPlayingShowDiff: bool
 
         KeysPerSecondMeterEnabled: bool
@@ -517,11 +518,12 @@ type HudConfig =
             NowPlayingPosition = 
                 {
                     RelativeToPlayfield = false
-                    Left = -820.0f, 0.5f
-                    Top = -120.0f, 1.0f
-                    Right = -395.0f, 0.5f
-                    Bottom = -40.0f, 1.0f
+                    Left = -831.0f, 0.5f
+                    Top = -865.0f, 1.0f
+                    Right = -485.0f, 0.5f
+                    Bottom = -785.0f, 1.0f
                 }
+            NowPlayingOnlyTitle = false
             NowPlayingShowDiff = true
 
             KeysPerSecondMeterEnabled = false
