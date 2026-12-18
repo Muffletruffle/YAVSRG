@@ -20,6 +20,7 @@ type SDMean(ctx: HudContext) =
     let mutable note_count = 0
 
     let text_type = ctx.Config.SDMeanTextType
+    let colorized = ctx.Config.SDMeanGradients
 
     let reset () =
         mean <- 0.0f
@@ -33,10 +34,24 @@ type SDMean(ctx: HudContext) =
         sd <- sqrt((cumul_square_sum / (max 1.0f (float32 note_count))) - (mean * mean))
 
     let sd_col (sd: float32) : Color =
-        Color.FromHsv(Math.Clamp((180.0f - 0.96f * MathF.Pow(MathF.Abs(sd), 1.54f))/ 360.0f, 0.0f, 1.0f), 1.0f, 1.0f)
+        if colorized then
+            Color.FromHsv(
+                Math.Clamp((180.0f - 0.96f * MathF.Pow(MathF.Abs(sd), 1.54f)) / 360.0f, 0.0f, 1.0f),
+                1.0f,
+                1.0f
+            )
+        else
+            Color.White
 
     let mean_col (mean: float32) : Color =
-        Color.FromHsv(Math.Clamp((180.0f - 35.0f * MathF.Pow(MathF.Abs(mean), 0.8f)) / 360.0f, 0.0f, 1.0f), 1.0f, 1.0f)
+        if colorized then
+            Color.FromHsv(
+                Math.Clamp((180.0f - 35.0f * MathF.Pow(MathF.Abs(mean), 0.8f)) / 360.0f, 0.0f, 1.0f),
+                1.0f,
+                1.0f
+            )
+        else
+            Color.White
 
     override this.Init(parent: Widget) =
         ctx.State.Subscribe(fun ev ->
@@ -48,20 +63,21 @@ type SDMean(ctx: HudContext) =
                 calc_mean_sd()
 
             match ev.Inner with
-            | Hit e | Hold e when not e.Missed ->
+            | Hit e
+            | Hold e when not e.Missed ->
                 match e.Judgement with
-                | Some (_) -> accumulate e.Delta
+                | Some(_) -> accumulate e.Delta
                 | None -> ()
             | Release e when not e.Missed ->
                 match e.Judgement with
-                | Some (_) -> accumulate e.Delta
+                | Some(_) -> accumulate e.Delta
                 | None -> ()
             | _ -> ()
 
         )
         |> ignore
 
-        ctx.State.OnScoringChanged(fun () -> reset ()) |> ignore
+        ctx.State.OnScoringChanged(fun () -> reset()) |> ignore
 
         base.Init(parent)
 
@@ -70,14 +86,19 @@ type SDMean(ctx: HudContext) =
         let draw_one (left_str: string, value: float32, col: Color, bound: Rect) =
 
             Text.fill_b(Style.font, left_str, bound.SlicePercentL 0.35f, Colors.text, Alignment.LEFT)
-            Text.fill_b(Style.font, sprintf "%.2f" value, bound.SlicePercentR 0.55f, (col, Colors.shadow_1), Alignment.RIGHT)
+
+            Text.fill_b(
+                Style.font,
+                sprintf "%.2f" value,
+                bound.SlicePercentR 0.55f,
+                (col, Colors.shadow_1),
+                Alignment.RIGHT
+            )
 
         match text_type with
-        | SDMeanText.SD ->
-            draw_one ("SD:", sd, sd_col(sd), this.Bounds)
-        | SDMeanText.Mean ->
-            draw_one ("M:", sd, mean_col(mean), this.Bounds)
+        | SDMeanText.SD -> draw_one("SD:", sd, sd_col(sd), this.Bounds)
+        | SDMeanText.Mean -> draw_one("M:", sd, mean_col(mean), this.Bounds)
         | SDMeanText.SD_Mean ->
-            draw_one ("SD:", sd, sd_col(sd), this.Bounds.SlicePercentT 0.5f)
-            draw_one ("M:", mean, mean_col(mean), this.Bounds.SlicePercentB 0.5f)
+            draw_one("SD:", sd, sd_col(sd), this.Bounds.SlicePercentT 0.5f)
+            draw_one("M:", mean, mean_col(mean), this.Bounds.SlicePercentB 0.5f)
         | _ -> ()

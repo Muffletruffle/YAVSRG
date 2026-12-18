@@ -234,6 +234,7 @@ type HudConfig =
         SDMeanEnabled: bool
         SDMeanPosition: HudPosition
         SDMeanTextType: SDMeanText
+        SDMeanGradients: bool
 
         JudgementMeterEnabled: bool
         JudgementMeterPosition: HudPosition
@@ -425,13 +426,14 @@ type HudConfig =
             SDMeanPosition =
                 {
                     RelativeToPlayfield = true
-                    Left = -200.0f, 0.5f
-                    Top = 130.0f, 0.5f
-                    Right = 200.0f, 0.5f
-                    Bottom = 230.0f, 0.5f
+                    Left = -532.5f, 0.5f
+                    Top = -75.0f, 0.5f
+                    Right = -327.5f, 0.5f
+                    Bottom = 35.0f, 0.5f
                 }
             SDMeanEnabled = false
             SDMeanTextType = SDMeanText.SD_Mean
+            SDMeanGradients = false
 
             JudgementMeterEnabled = true
             JudgementMeterPosition =
