@@ -23,6 +23,7 @@ type HudContextExtensions =
         | HudElement.RateMods -> ctx.Config.RateModMeterEnabled
         | HudElement.BPM -> ctx.Config.BPMMeterEnabled
         | HudElement.InputMeter -> ctx.Config.InputMeterEnabled
+        | HudElement.NowPlaying -> ctx.Config.NowPlayingEnabled
         | HudElement.Pacemaker -> not ctx.State.Pacemaker.IsNone
         | HudElement.KeysPerSecond -> ctx.Config.KeysPerSecondMeterEnabled
         | HudElement.CustomImage -> ctx.Config.CustomImageEnabled
@@ -43,6 +44,7 @@ type HudContextExtensions =
         | HudElement.RateMods -> ctx.Config.RateModMeterPosition
         | HudElement.BPM -> ctx.Config.BPMMeterPosition
         | HudElement.InputMeter -> ctx.Config.InputMeterPosition
+        | HudElement.NowPlaying -> ctx.Config.NowPlayingPosition
         | HudElement.Pacemaker -> ctx.Config.PacemakerPosition
         | HudElement.KeysPerSecond -> ctx.Config.KeysPerSecondMeterPosition
         | HudElement.CustomImage -> ctx.Config.CustomImagePosition
@@ -72,6 +74,7 @@ type HudContextExtensions =
         | HudElement.RateMods -> cast RateMods
         | HudElement.BPM -> cast BPM
         | HudElement.InputMeter -> cast InputMeter
+        | HudElement.NowPlaying -> cast NowPlaying
         | HudElement.Pacemaker -> cast Pacemaker
         | HudElement.KeysPerSecond -> cast KeysPerSecond
         | HudElement.CustomImage -> cast CustomImage

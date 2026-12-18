@@ -31,6 +31,7 @@ type HudElementExtensions =
         | HudElement.BPM -> %"hud.bpm"
         | HudElement.Pacemaker -> %"hud.pacemaker"
         | HudElement.InputMeter -> %"hud.input_meter"
+        | HudElement.NowPlaying -> %"hud.now_playing"
         | HudElement.KeysPerSecond -> %"hud.kps_meter"
         | HudElement.CustomImage -> %"hud.custom_image"
         | HudElement.MultiplayerScores -> %"hud.multiplayer_scores"
@@ -61,6 +62,7 @@ type HudElementExtensions =
         | HudElement.BPM -> cast BPM
         | HudElement.Pacemaker -> cast Pacemaker
         | HudElement.InputMeter -> cast InputMeter
+        | HudElement.NowPlaying -> cast NowPlaying
         | HudElement.KeysPerSecond -> cast KeysPerSecond
         | HudElement.CustomImage -> cast CustomImage
         | HudElement.MultiplayerScores -> cast MultiplayerScores
@@ -119,6 +121,10 @@ type HudElementExtensions =
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with InputMeterEnabled = v }))
                 (fun () -> Game.HUD.InputMeterEnabled)
+        | HudElement.NowPlaying ->
+            Setting.make
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with NowPlayingEnabled = v }))
+                (fun () -> Game.HUD.NowPlayingEnabled)
         | HudElement.KeysPerSecond ->
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with KeysPerSecondMeterEnabled = v }))
@@ -184,6 +190,10 @@ type HudElementExtensions =
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with InputMeterPosition = v }))
                 (fun () -> Game.HUD.InputMeterPosition)
+        | HudElement.NowPlaying ->
+            Setting.make
+                (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with NowPlayingPosition = v }))
+                (fun () -> Game.HUD.NowPlayingPosition)
         | HudElement.KeysPerSecond ->
             Setting.make
                 (fun v -> Game.Skins.SaveHUDConfig({ Game.HUD with KeysPerSecondMeterPosition = v }))
@@ -215,6 +225,7 @@ type HudElementExtensions =
         | HudElement.BPM -> all_defaults.BPMMeterPosition
         | HudElement.Pacemaker -> all_defaults.PacemakerPosition
         | HudElement.InputMeter -> all_defaults.InputMeterPosition
+        | HudElement.NowPlaying -> all_defaults.NowPlayingPosition
         | HudElement.KeysPerSecond -> all_defaults.KeysPerSecondMeterPosition
         | HudElement.CustomImage -> all_defaults.CustomImagePosition
         | HudElement.MultiplayerScores -> all_defaults.MultiplayerScoresPosition
@@ -234,6 +245,7 @@ type HudElementExtensions =
         | HudElement.RateMods -> RateModsPage()
         | HudElement.BPM -> BPMPage()
         | HudElement.InputMeter -> InputMeterPage()
+        | HudElement.NowPlaying -> NowPlayingPage()
         | HudElement.Pacemaker -> PacemakerPage()
         | HudElement.KeysPerSecond -> KeysPerSecondPage()
         | HudElement.CustomImage -> CustomImagePage()

@@ -200,6 +200,7 @@
     <Compile Include="Features\Play\HUD\RateMods.fs" />
     <Compile Include="Features\Play\HUD\BPM.fs" />
     <Compile Include="Features\Play\HUD\InputMeter.fs" />
+    <Compile Include="Features\Play\HUD\NowPlaying.fs" />
     <Compile Include="Features\Play\HUD\KeysPerSecond.fs" />
     <Compile Include="Features\Play\HUD\CustomImage.fs" />
     <Compile Include="Features\Play\HudContextExtensions.fs" />
@@ -244,6 +245,7 @@
     <Compile Include="Features\Skins\EditHUD\Configuration\RateModsPage.fs" />
     <Compile Include="Features\Skins\EditHUD\Configuration\BPMPage.fs" />
     <Compile Include="Features\Skins\EditHUD\Configuration\InputMeterPage.fs" />
+    <Compile Include="Features\Skins\EditHUD\Configuration\NowPlayingPage.fs" />
     <Compile Include="Features\Skins\EditHUD\Configuration\KeysPerSecondPage.fs" />
     <Compile Include="Features\Skins\EditHUD\Configuration\CustomImagePage.fs" />
     <Compile Include="Features\Skins\EditHUD\HudElementExtensions.fs" />

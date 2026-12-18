@@ -21,6 +21,7 @@ type HudElement =
     | BPM
     | Pacemaker
     | InputMeter
+    | NowPlaying
     | KeysPerSecond
     | CustomImage
     | MultiplayerScores
@@ -44,6 +45,7 @@ type HudElement =
             RateMods
             BPM
             InputMeter
+            NowPlaying
             KeysPerSecond
             CustomImage
             MultiplayerScores
@@ -68,6 +70,7 @@ type HudElement =
             BPM
             Pacemaker
             InputMeter
+            NowPlaying
             KeysPerSecond
             CustomImage
             MultiplayerScores
@@ -274,6 +277,10 @@ type HudConfig =
         InputMeterJudgementColors: bool
         InputMeterShowKeybinds: bool
         InputMeterKeybindColor: Color
+
+        NowPlayingEnabled: bool
+        NowPlayingPosition: HudPosition
+        NowPlayingShowDiff: bool
 
         KeysPerSecondMeterEnabled: bool
         KeysPerSecondMeterShowAverage: bool
@@ -505,6 +512,17 @@ type HudConfig =
             InputMeterJudgementColors = false
             InputMeterShowKeybinds = false
             InputMeterKeybindColor = Color.FromArgb(127, 0, 0, 0)
+
+            NowPlayingEnabled = false
+            NowPlayingPosition = 
+                {
+                    RelativeToPlayfield = false
+                    Left = -820.0f, 0.5f
+                    Top = -120.0f, 1.0f
+                    Right = -395.0f, 0.5f
+                    Bottom = -40.0f, 1.0f
+                }
+            NowPlayingShowDiff = true
 
             KeysPerSecondMeterEnabled = false
             KeysPerSecondMeterShowAverage = false
